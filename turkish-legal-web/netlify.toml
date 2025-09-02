@@ -1,0 +1,56 @@
+# Netlify configuration for TurkLawAI Frontend
+
+[build]
+  base = ""
+  publish = "out"
+  command = "npm run build && npm run export"
+
+[build.environment]
+  NEXT_PUBLIC_API_URL = "https://api.turklawai.com"
+  NEXT_PUBLIC_AUTH_ENABLED = "true"
+  NEXT_PUBLIC_SUPABASE_URL = "https://supabase.turklawai.com"
+  NEXT_PUBLIC_SUPABASE_ANON_KEY = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJzdXBhYmFzZSIsImlhdCI6MTc1NjY1MTM4MCwiZXhwIjo0OTEyMzI0OTgwLCJyb2xlIjoiYW5vbiJ9.tDEh7l2zecY6zLl19zVT3U_e7seWAiuBMcdnCcq2Jxo"
+  NEXT_PUBLIC_SITE_URL = "https://turklawai.com"
+  NEXT_PUBLIC_SITE_NAME = "TurkLaw AI"
+  NEXT_PUBLIC_SITE_DESCRIPTION = "Türk Hukukunda AI Destekli Araştırma Platformu"
+  NODE_ENV = "production"
+
+# Redirects and headers
+[[redirects]]
+  from = "/api/*"
+  to = "https://api.turklawai.com/api/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/health"
+  to = "https://api.turklawai.com/health"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/api/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "https://turklawai.com"
+    Access-Control-Allow-Headers = "Content-Type, Authorization"
+    Access-Control-Allow-Methods = "GET, POST, OPTIONS"
+
+# Custom 404 page
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404
+
+# SPA fallback for client-side routing
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
